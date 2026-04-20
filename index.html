@@ -1,778 +1,3405 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stir Crazy</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --gold:#C9A84C;--gold-light:#E8C97A;--dark:#0A0A08;--dark2:#111110;
-  --dark3:#1A1A18;--cream:#F5F0E8;--muted:#888880;
-  --font-display:'Cormorant Garamond',serif;--font-body:'DM Sans',sans-serif;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--dark);color:var(--cream);font-family:var(--font-body);font-weight:300;overflow-x:hidden;cursor:none;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaika-e-Karachi — The Soul of Karachi’s Streets</title>
+  <meta name="description"
+    content="Zaika-e-Karachi — Premium desi dining in Karachi. Authentic flavors, from Burnes Road to Highway Karahis.">
+  <meta property="og:title" content="Zaika-e-Karachi — The Soul of Karachi’s Streets">
+  <meta property="og:description"
+    content="Experience the authentic desi taste of Karachi. Reserve your table at Zaika-e-Karachi.">
+  <meta property="og:type" content="restaurant">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Space+Grotesk:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-/* Noise */
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:0.4;}
+  <style>
+    :root {
+      --emerald: #047857;
+      --emerald-light: #059669;
+      --royal-blue: #1e3a8a;
+      --royal-blue-light: #2563eb;
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --gold-dark: #b8941f;
+      --ivory: #fffff0;
+      --cream: #faf8f0;
+      --dark: #0a0a08;
+      --dark-2: #111110;
+      --dark-3: #1a1a17;
+      --text-light: #e8e4d4;
+      --text-muted: #9a9680;
+      --font-display: 'Playfair Display', serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+    }
 
-/* Cursor */
-.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
-.cursor-f{position:fixed;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.55;}
-.cursor-f.hov{width:60px;height:60px;opacity:.2;}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Loader */
-.loader{position:fixed;inset:0;background:var(--dark);z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s,visibility .9s;}
-.loader.out{opacity:0;visibility:hidden;}
-.loader-logo{font-family:var(--font-display);font-size:60px;font-weight:300;font-style:italic;color:var(--gold);letter-spacing:.15em;animation:pulse 1.4s ease-in-out infinite;}
-.loader-sub{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-top:12px;}
-.loader-bar-wrap{width:200px;height:1px;background:rgba(201,168,76,.15);margin-top:30px;overflow:hidden;}
-.loader-bar{height:100%;background:var(--gold);width:0;animation:loadbar 2.2s ease-out forwards;}
-@keyframes loadbar{to{width:100%;}}
-@keyframes pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:26px 70px;display:flex;align-items:center;justify-content:space-between;transition:all .5s;}
-nav.scrolled{background:rgba(10,10,8,.96);backdrop-filter:blur(24px);padding:16px 70px;border-bottom:1px solid rgba(201,168,76,.12);}
-.nav-logo{font-family:var(--font-display);font-size:28px;font-weight:300;letter-spacing:.18em;color:var(--gold);text-decoration:none;}
-.nav-logo em{font-style:italic;}
-.nav-links{display:flex;gap:44px;list-style:none;}
-.nav-links a{color:rgba(245,240,232,.65);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:color .3s;position:relative;}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a:hover::after{width:100%;}
-.nav-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 26px;font-family:var(--font-body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:none;transition:all .3s;}
-.nav-btn:hover{background:var(--gold);color:var(--dark);}
-.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px;}
-.hamburger span{display:block;width:24px;height:1px;background:var(--gold);transition:all .3s;}
-.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
-.hamburger.open span:nth-child(2){opacity:0;}
-.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+    body {
+      background: var(--dark);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      cursor: none;
+    }
 
-/* Mobile Menu */
-.mob-menu{position:fixed;inset:0;background:rgba(10,10,8,.98);backdrop-filter:blur(20px);z-index:450;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0;visibility:hidden;transition:all .4s;}
-.mob-menu.open{opacity:1;visibility:visible;}
-.mob-menu a{font-family:var(--font-display);font-size:48px;font-weight:300;font-style:italic;color:var(--cream);text-decoration:none;transition:color .3s;}
-.mob-menu a:hover{color:var(--gold);}
+    /* ── CUSTOM CURSOR ── */
+    #cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s var(--ease-out), background 0.2s, width 0.2s, height 0.2s;
+      mix-blend-mode: normal;
+    }
 
-/* Hero */
-.hero{position:relative;height:100vh;display:flex;align-items:center;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;}
-.hero-bg img{width:100%;height:115%;object-fit:cover;object-position:center;animation:heroZoom 14s ease-out forwards;}
-@keyframes heroZoom{from{transform:scale(1.12);}to{transform:scale(1);}}
-.hero-ov{position:absolute;inset:0;background:linear-gradient(130deg,rgba(10,10,8,.88) 0%,rgba(10,10,8,.38) 55%,rgba(10,10,8,.72) 100%);}
-.hero-content{position:relative;z-index:2;padding:0 70px;max-width:820px;}
-.hero-eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fadeUp .9s .6s forwards;}
-.hero-h1{font-family:var(--font-display);font-size:clamp(60px,9vw,130px);line-height:.88;font-weight:300;margin:18px 0 28px;opacity:0;animation:fadeUp 1s .9s forwards;}
-.hero-h1 em{font-style:italic;color:var(--gold);}
-.hero-desc{font-size:15px;line-height:1.9;color:rgba(245,240,232,.62);max-width:460px;margin-bottom:42px;opacity:0;animation:fadeUp .9s 1.2s forwards;}
-.hero-btns{display:flex;gap:18px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1.5s forwards;}
-.btn-gold{background:var(--gold);color:var(--dark);padding:16px 44px;font-family:var(--font-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;cursor:none;transition:all .3s;font-weight:500;}
-.btn-gold:hover{background:var(--gold-light);}
-.btn-outline{background:transparent;border:1px solid rgba(245,240,232,.28);color:var(--cream);padding:16px 44px;font-family:var(--font-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:none;transition:all .3s;}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
-.hero-scroll{position:absolute;bottom:38px;left:70px;z-index:2;display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp .9s 2s forwards;}
-.hero-scroll span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
-.scroll-line{width:56px;height:1px;background:rgba(201,168,76,.3);overflow:hidden;position:relative;}
-.scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:sline 2s 2.2s infinite;}
-@keyframes sline{to{left:100%;}}
-.hero-stats{position:absolute;bottom:38px;right:70px;z-index:2;display:flex;gap:52px;opacity:0;animation:fadeUp .9s 1.8s forwards;}
-.stat-num{font-family:var(--font-display);font-size:46px;font-weight:300;color:var(--gold);line-height:1;}
-.stat-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:5px;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+    #cursor.hover {
+      width: 28px;
+      height: 28px;
+      background: rgba(212, 175, 55, 0.3);
+      border: 1.5px solid var(--gold);
+    }
 
-/* Marquee */
-.marquee-wrap{background:var(--gold);padding:13px 0;overflow:hidden;}
-.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
-.marquee-item{font-family:var(--font-display);font-size:18px;font-style:italic;color:var(--dark);padding:0 36px;flex-shrink:0;}
-@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    #cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.4s var(--ease-out), opacity 0.3s;
+    }
 
-/* Reveal */
-.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s cubic-bezier(.25,.46,.45,.94),transform .95s cubic-bezier(.25,.46,.45,.94);}
-.reveal.d1{transition-delay:.1s;}.reveal.d2{transition-delay:.2s;}.reveal.d3{transition-delay:.3s;}.reveal.d4{transition-delay:.4s;}
-.reveal.vis{opacity:1;transform:translateY(0);}
+    /* ── SCROLL PROGRESS ── */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
 
-/* Sections */
-section{padding:110px 70px;}
-.sec-eye{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-.sec-title{font-family:var(--font-display);font-size:clamp(40px,5.5vw,76px);font-weight:300;line-height:1.05;}
-.sec-title em{font-style:italic;color:var(--gold);}
-.gold-line{width:58px;height:2px;background:var(--gold);margin:22px 0 26px;}
+    /* ── PRELOADER ── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 99997;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
 
-/* About */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;}
-.about-img-wrap{position:relative;}
-.about-img-main{width:100%;height:580px;object-fit:cover;display:block;}
-.about-img-accent{position:absolute;bottom:-36px;right:-36px;width:210px;height:270px;object-fit:cover;border:6px solid var(--dark2);}
-.about-text{font-size:15px;line-height:1.95;color:rgba(245,240,232,.6);margin-bottom:20px;}
-.about-sign{font-family:var(--font-display);font-size:38px;font-style:italic;color:var(--gold);}
-.about-sign-role{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+    #preloader-logo {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold);
+      opacity: 0;
+    }
 
-/* Menu */
-#menu{background:var(--dark3);}
-.menu-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:20px;}
-.menu-tabs{display:flex;border-bottom:1px solid rgba(201,168,76,.18);}
-.tab{background:none;border:none;color:var(--muted);font-family:var(--font-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 26px;cursor:none;transition:all .3s;position:relative;}
-.tab.active,.tab:hover{color:var(--gold);}
-.tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--gold);}
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
-.menu-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:none;}
-.menu-card img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.25,.46,.45,.94);display:block;}
-.menu-card:hover img{transform:scale(1.09);}
-.menu-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.96) 0%,rgba(10,10,8,.15) 60%,transparent 100%);}
-.menu-card-info{position:absolute;bottom:0;left:0;right:0;padding:26px 22px;transform:translateY(8px);transition:transform .4s;}
-.menu-card:hover .menu-card-info{transform:translateY(0);}
-.menu-card-cat{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
-.menu-card-name{font-family:var(--font-display);font-size:26px;font-weight:300;margin-bottom:6px;}
-.menu-card-desc{font-size:12px;color:rgba(245,240,232,.58);line-height:1.65;opacity:0;transform:translateY(10px);transition:all .4s .08s;margin-bottom:11px;}
-.menu-card:hover .menu-card-desc{opacity:1;transform:translateY(0);}
-.menu-card-price{font-family:var(--font-display);font-size:22px;color:var(--gold);}
-.menu-card[data-hidden]{opacity:.12;transform:scale(.97);pointer-events:none;transition:all .4s;}
+    #preloader-tag {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.4em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      opacity: 0;
+    }
 
-/* Featured */
-.featured{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:680px;}
-.featured-img{position:relative;overflow:hidden;min-height:500px;}
-.featured-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s;}
-.featured:hover .featured-img img{transform:scale(1.04);}
-.featured-content{background:var(--dark3);padding:80px 72px;display:flex;flex-direction:column;justify-content:center;}
-.featured-badge{display:inline-flex;align-items:center;border:1px solid rgba(201,168,76,.28);background:rgba(201,168,76,.06);padding:8px 18px;margin-bottom:28px;width:fit-content;}
-.featured-badge span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
-.featured-title{font-family:var(--font-display);font-size:clamp(38px,4vw,56px);font-weight:300;line-height:1.05;margin-bottom:18px;}
-.featured-title em{font-style:italic;color:var(--gold);}
-.featured-desc{font-size:14px;line-height:1.95;color:rgba(245,240,232,.58);margin-bottom:32px;}
-.featured-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px;}
-.det-item{border-left:1px solid rgba(201,168,76,.28);padding-left:14px;}
-.det-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
-.det-val{font-family:var(--font-display);font-size:20px;color:var(--cream);}
+    #preloader-bar {
+      width: 200px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
 
-/* Gallery */
-.gallery{background:var(--dark2);padding:110px 0;}
-.gallery-inner{padding:0 70px;}
-.gallery-track{display:flex;gap:14px;padding:0 70px;overflow-x:auto;scrollbar-width:none;margin-top:48px;}
-.gallery-track::-webkit-scrollbar{display:none;}
-.gallery-item{flex-shrink:0;position:relative;overflow:hidden;cursor:none;}
-.gallery-item:nth-child(odd){width:300px;height:400px;}
-.gallery-item:nth-child(even){width:250px;height:340px;margin-top:44px;}
-.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s;}
-.gallery-item:hover img{transform:scale(1.07);}
-.gallery-lbl{position:absolute;bottom:14px;left:14px;font-family:var(--font-display);font-size:17px;font-style:italic;opacity:0;transition:opacity .3s;}
-.gallery-item:hover .gallery-lbl{opacity:1;}
+    #preloader-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: preload-bar 1.8s var(--ease-out) forwards;
+    }
 
-/* Testimonials */
-.testimonials{background:var(--dark);text-align:center;}
-.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;}
-.test-card{background:var(--dark3);padding:48px 38px;text-align:left;position:relative;overflow:hidden;transition:background .4s;}
-.test-card:hover{background:var(--dark2);}
-.test-card::before{content:'\201C';font-family:var(--font-display);font-size:130px;color:var(--gold);opacity:.08;position:absolute;top:-14px;left:16px;line-height:1;pointer-events:none;}
-.stars{color:var(--gold);font-size:12px;margin-bottom:14px;letter-spacing:2px;}
-.test-text{font-family:var(--font-display);font-size:19px;font-style:italic;line-height:1.75;color:rgba(245,240,232,.82);margin-bottom:26px;position:relative;}
-.test-author{display:flex;align-items:center;gap:12px;}
-.test-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,168,76,.3);}
-.test-name{font-size:13px;font-weight:500;}
-.test-source{font-size:11px;color:var(--gold);letter-spacing:.08em;}
+    @keyframes preload-bar {
+      to {
+        left: 0;
+      }
+    }
 
-/* Reservation */
-.reservation{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:680px;}
-.res-img{position:relative;overflow:hidden;min-height:500px;}
-.res-img img{width:100%;height:100%;object-fit:cover;display:block;}
-.res-img::after{content:'';position:absolute;inset:0;background:rgba(10,10,8,.38);}
-.res-form-wrap{background:var(--dark3);padding:72px 68px;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.form-group{margin-bottom:20px;}
-.form-label{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
-.form-input{width:100%;background:rgba(245,240,232,.04);border:1px solid rgba(245,240,232,.1);color:var(--cream);padding:13px 16px;font-family:var(--font-body);font-size:13px;transition:border-color .3s;outline:none;appearance:none;}
-.form-input:focus{border-color:var(--gold);}
-.form-input::placeholder{color:var(--muted);}
-textarea.form-input{resize:none;height:110px;}
-select.form-input option{background:var(--dark3);}
-.form-submit{width:100%;background:var(--gold);border:none;color:var(--dark);padding:17px;font-family:var(--font-body);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;cursor:none;transition:all .35s;margin-top:6px;}
-.form-submit:hover:not(:disabled){background:var(--gold-light);}
-.form-submit:disabled{opacity:.7;}
-.success-toast{display:none;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);padding:18px 22px;text-align:center;margin-top:16px;animation:fadeUp .5s forwards;}
-.success-toast.show{display:block;}
-.success-toast p{font-family:var(--font-display);font-size:18px;font-style:italic;color:var(--gold);}
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, padding 0.4s;
+    }
 
-/* Footer */
-footer{background:var(--dark);border-top:1px solid rgba(201,168,76,.12);padding:68px 70px 36px;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
-.footer-logo{font-family:var(--font-display);font-size:30px;font-weight:300;font-style:italic;color:var(--gold);letter-spacing:.15em;display:block;margin-bottom:14px;}
-.footer-desc{font-size:13px;color:var(--muted);line-height:1.85;max-width:260px;}
-.footer-col h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
-.footer-col ul{list-style:none;}
-.footer-col li{margin-bottom:11px;}
-.footer-col a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .3s;}
-.footer-col a:hover{color:var(--cream);}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid rgba(245,240,232,.05);flex-wrap:wrap;gap:14px;}
-.footer-bottom p{font-size:12px;color:var(--muted);}
-.footer-social{display:flex;gap:22px;}
-.footer-social a{font-size:12px;letter-spacing:.1em;color:var(--muted);text-decoration:none;transition:color .3s;}
-.footer-social a:hover{color:var(--gold);}
+    nav.scrolled {
+      background: rgba(10, 10, 8, 0.92);
+      backdrop-filter: blur(20px);
+      padding: 16px 60px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
 
-/* Page sections */
-.page-hero{position:relative;height:55vh;display:flex;align-items:flex-end;padding:0 70px 60px;overflow:hidden;}
-.page-hero img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;object-position:center;}
-.page-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.92) 0%,rgba(10,10,8,.3) 100%);}
-.page-hero-content{position:relative;z-index:2;}
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-decoration: none;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.1));
+      /* Optional: gives a slight glow */
+    }
 
-/* About page */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:16px;}
-.team-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:none;}
-.team-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s;}
-.team-card:hover img{transform:scale(1.07);}
-.team-card-info{position:absolute;bottom:0;left:0;right:0;padding:24px 20px;background:linear-gradient(to top,rgba(10,10,8,.95),transparent);}
-.team-name{font-family:var(--font-display);font-size:22px;font-weight:300;}
-.team-role{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:3px;}
-.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:14px;}
-.value-card{background:var(--dark3);padding:40px 32px;transition:background .3s;}
-.value-card:hover{background:var(--dark2);}
-.value-icon{font-family:var(--font-display);font-size:42px;font-style:italic;color:var(--gold);margin-bottom:14px;}
-.value-title{font-family:var(--font-display);font-size:24px;font-weight:300;margin-bottom:10px;}
-.value-desc{font-size:13px;color:rgba(245,240,232,.55);line-height:1.85;}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
-.stat-box{background:var(--dark3);padding:40px 32px;text-align:center;}
-.stat-big{font-family:var(--font-display);font-size:56px;font-weight:300;color:var(--gold);line-height:1;}
-.stat-small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+    .nav-logo img:hover {
+      transform: scale(1.1);
+    }
 
-/* Menu page */
-.menu-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
-.menu-page-tabs{display:flex;gap:0;border-bottom:1px solid rgba(201,168,76,.18);margin-bottom:44px;flex-wrap:wrap;}
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
 
-/* Contact page */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-.contact-info-item{padding:24px 0;border-bottom:1px solid rgba(245,240,232,.07);}
-.contact-info-label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
-.contact-info-val{font-family:var(--font-display);font-size:22px;font-weight:300;}
-.contact-info-sub{font-size:13px;color:var(--muted);margin-top:3px;}
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
 
-/* Responsive */
-@media(max-width:900px){
-  nav{padding:22px 24px;}
-  nav.scrolled{padding:14px 24px;}
-  .nav-links,.nav-btn{display:none;}
-  .hamburger{display:flex;}
-  section{padding:80px 24px;}
-  .hero-content{padding:0 24px;}
-  .hero-h1{font-size:clamp(48px,14vw,80px);}
-  .hero-stats{display:none;}
-  .hero-scroll{left:24px;}
-  .about-grid,.featured,.reservation{grid-template-columns:1fr;}
-  .about-img-accent{display:none;}
-  .menu-grid,.menu-page-grid{grid-template-columns:repeat(2,1fr);}
-  .test-grid{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
-  .gallery-inner,.gallery-track{padding:0 24px;}
-  .page-hero{padding:0 24px 40px;}
-  .team-grid,.values-grid{grid-template-columns:1fr;}
-  .stats-row{grid-template-columns:1fr 1fr;}
-  .contact-grid{grid-template-columns:1fr;}
-  .res-form-wrap{padding:48px 24px;}
-  .featured-content{padding:52px 28px;}
-}
-@media(max-width:550px){
-  .menu-grid,.menu-page-grid{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr;}
-  .stats-row{grid-template-columns:1fr;}
-  .form-row{grid-template-columns:1fr;}
-  .featured-details{grid-template-columns:1fr;}
-}
-</style>
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    #hero-fallback {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1631515242808-497c3fbd3972?w=1920&q=90');
+      background-size: cover;
+      background-position: center;
+      animation: ken-burns 20s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes ken-burns {
+      from {
+        transform: scale(1);
+        background-position: 50% 50%;
+      }
+
+      to {
+        transform: scale(1.1);
+        background-position: 60% 40%;
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(10, 10, 8, 0.3) 0%,
+          rgba(10, 10, 8, 0.1) 40%,
+          rgba(10, 10, 8, 0.7) 80%,
+          rgba(10, 10, 8, 0.95) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 40px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 10rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 0.9;
+      color: var(--ivory);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 240, 0.7);
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-tagline-urdu {
+      display: block;
+      font-family: var(--font-urdu);
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-top: 8px;
+      direction: rtl;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 16px 48px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s, background 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid rgba(255, 255, 240, 0.4);
+      padding: 16px 48px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: border-color 0.3s, color 0.3s, transform 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-pulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(0.5);
+        transform-origin: top;
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    .scroll-text {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .video-control {
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 50%;
+      background: rgba(10, 10, 8, 0.5);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      color: var(--gold);
+      font-size: 0.75rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .video-control:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* ── AMBIENT PARTICLES ── */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: float-particle linear infinite;
+    }
+
+    @keyframes float-particle {
+      0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 0.5;
+      }
+
+      95% {
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ── SECTION COMMONS ── */
+    section {
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-title-urdu {
+      display: block;
+      font-family: var(--font-urdu);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--gold);
+      direction: rtl;
+      margin-top: 8px;
+    }
+
+    .section-divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 24px auto 0;
+    }
+
+    /* ── TRUCK ART BORDER ── */
+    .truck-art-border {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .truck-art-border svg {
+      display: block;
+      width: 100%;
+    }
+
+    /* ── STORY SECTION ── */
+    #story {
+      padding: 120px 60px;
+      background: var(--dark-2);
+      overflow: hidden;
+    }
+
+    .story-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 80px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 80px;
+      align-items: center;
+    }
+
+    .timeline-item:nth-child(even) .timeline-text {
+      order: 2;
+      text-align: left;
+    }
+
+    .timeline-item:nth-child(even) .timeline-image {
+      order: 1;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-text {
+      text-align: right;
+    }
+
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(212, 175, 55, 0.3);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+
+    .timeline-desc {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    .timeline-image img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      filter: brightness(0.7) saturate(0.8);
+      transition: filter 0.6s;
+    }
+
+    .timeline-image:hover img {
+      filter: brightness(0.85) saturate(1);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 3px solid var(--dark-2);
+    }
+
+    /* ── MENU SECTION ── */
+    #menu {
+      padding: 120px 60px;
+      background: var(--dark);
+    }
+
+    .menu-filters {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      margin-bottom: 60px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      cursor: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .filter-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .filter-btn.active {
+      color: var(--gold);
+    }
+
+    .filter-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-light);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .dish-card {
+      background: var(--dark-3);
+      overflow: hidden;
+      cursor: none;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .dish-card.hidden {
+      display: none;
+    }
+
+    .dish-image-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 240px;
+    }
+
+    .dish-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .dish-card:hover .dish-image-wrap img {
+      transform: scale(1.08);
+    }
+
+    .dish-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 8, 0.95) 0%, rgba(10, 10, 8, 0.4) 60%, transparent 100%);
+      transform: translateY(100%);
+      transition: transform 0.5s var(--ease-out);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .dish-card:hover .dish-overlay {
+      transform: translateY(0);
+    }
+
+    .dish-ingredients {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      line-height: 1.6;
+    }
+
+    .dish-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--emerald);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    .badge.special {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .badge.time {
+      background: rgba(10, 10, 8, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+    }
+
+    .dish-body {
+      padding: 20px 24px;
+    }
+
+    .dish-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+
+    .dish-name-urdu {
+      font-family: var(--font-urdu);
+      font-size: 1rem;
+      color: var(--text-muted);
+      direction: rtl;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .dish-desc {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dish-price {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .spice-icons {
+      display: flex;
+      gap: 3px;
+    }
+
+    .spice-icons svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ── CAROUSEL ── */
+    #gallery-carousel {
+      padding: 0;
+      overflow: hidden;
+      background: var(--dark-3);
+    }
+
+    .carousel-track-wrapper {
+      overflow: hidden;
+      cursor: grab;
+      padding: 40px 0;
+    }
+
+    .carousel-track-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: marquee 40s linear infinite;
+    }
+
+    .carousel-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .carousel-item {
+      width: 360px;
+      height: 260px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out), filter 0.5s;
+      filter: brightness(0.75) saturate(0.9);
+    }
+
+    .carousel-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.9) saturate(1.1);
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 20px;
+      background: linear-gradient(transparent, rgba(10, 10, 8, 0.8));
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 240, 0.8);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .carousel-item:hover .carousel-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CHEFS SECTION ── */
+    #chefs {
+      padding: 120px 60px;
+      background: var(--dark-2);
+    }
+
+    .chefs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .chef-card {
+      text-align: center;
+      cursor: none;
+    }
+
+    .chef-img-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border-radius: 0;
+    }
+
+    .chef-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--gold);
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .chef-card:hover .chef-img-wrap::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .chef-img-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      filter: grayscale(100%) brightness(0.7);
+      transition: filter 0.6s var(--ease-out);
+    }
+
+    .chef-card:hover .chef-img-wrap img {
+      filter: grayscale(0%) brightness(0.9);
+    }
+
+    .chef-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+
+    .chef-title {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .chef-specialty {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chef-quote {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(255, 255, 240, 0.6);
+      line-height: 1.7;
+      padding: 0 10px;
+    }
+
+    /* ── AMBIANCE / GALLERY ── */
+    #ambiance {
+      padding: 120px 60px;
+      background: var(--dark);
+    }
+
+    .masonry-grid {
+      columns: 3;
+      gap: 16px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      overflow: hidden;
+      cursor: none;
+      position: relative;
+    }
+
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s var(--ease-out), filter 0.5s;
+      filter: brightness(0.65) saturate(0.7);
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.8) saturate(1);
+    }
+
+    .masonry-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(10, 10, 8, 0.75));
+      padding: 24px 16px 16px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .masonry-item:hover .masonry-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .masonry-caption {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 240, 0.8);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 120px 60px;
+      background: linear-gradient(135deg, var(--dark-2) 0%, var(--dark-3) 100%);
+    }
+
+    .testimonials-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      min-height: 280px;
+    }
+
+    .testimonial-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+
+    .testimonial-item.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    .testimonial-quote-mark {
+      font-family: var(--font-urdu);
+      font-size: 6rem;
+      color: rgba(212, 175, 55, 0.15);
+      line-height: 1;
+      margin-bottom: -20px;
+      direction: rtl;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-stars svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .testimonial-author {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .testimonial-role {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .testimonial-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.3);
+      cursor: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .testimonial-dot.active {
+      background: var(--gold);
+      transform: scale(1.4);
+    }
+
+    /* ── RESERVATION ── */
+    #reservation {
+      padding: 120px 60px;
+      background: var(--dark);
+    }
+
+    .reservation-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--dark-3);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      color: var(--text-light);
+      padding: 14px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      cursor: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #ef4444;
+      animation: shake 0.4s var(--ease-out);
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-8px);
+      }
+
+      75% {
+        transform: translateX(8px);
+      }
+    }
+
+    .form-error {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: #ef4444;
+      opacity: 0;
+      transform: translateY(-5px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .form-error.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .char-count {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .form-note {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .seating-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .seating-option {
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 14px;
+      text-align: center;
+      cursor: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .seating-option input[type="radio"] {
+      display: none;
+    }
+
+    .seating-option label {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      cursor: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seating-option:has(input:checked),
+    .seating-option.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .seating-option:has(input:checked) label,
+    .seating-option.selected label {
+      color: var(--gold);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 18px 40px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.3s, transform 0.3s;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .btn-submit .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0, 0, 0, 0.3);
+      border-top-color: var(--dark);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+
+    .btn-submit.loading .spinner {
+      display: block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── SUCCESS MODAL ── */
+    #success-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 8, 0.9);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+
+    #success-modal.show {
+      display: flex;
+    }
+
+    .success-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 60px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .success-check {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 24px;
+    }
+
+    .success-check circle {
+      stroke: var(--gold);
+      stroke-width: 2;
+      fill: none;
+      stroke-dasharray: 188;
+      stroke-dashoffset: 188;
+      animation: draw-circle 0.6s 0.2s var(--ease-out) forwards;
+    }
+
+    .success-check polyline {
+      stroke: var(--gold);
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: draw-check 0.4s 0.8s var(--ease-out) forwards;
+    }
+
+    @keyframes draw-circle {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes draw-check {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .success-urdu {
+      font-family: var(--font-urdu);
+      font-size: 2.5rem;
+      color: var(--gold);
+      direction: rtl;
+      margin-bottom: 16px;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+
+    .success-msg {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .reservation-id {
+      background: var(--dark-3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 12px 24px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 32px;
+      display: inline-block;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cal-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: border-color 0.3s, color 0.3s;
+      text-decoration: none;
+    }
+
+    .cal-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .success-close {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 12px 32px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: none;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .success-close:hover {
+      background: var(--gold-light);
+    }
+
+    /* ── DISH MODAL ── */
+    #dish-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 8, 0.9);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      padding: 40px;
+    }
+
+    #dish-modal.show {
+      display: flex;
+    }
+
+    .dish-modal-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      max-width: 700px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .dish-modal-img {
+      height: 400px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .dish-modal-body {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dish-modal-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+
+    .dish-modal-urdu {
+      font-family: var(--font-urdu);
+      color: var(--gold);
+      font-size: 1.2rem;
+      direction: rtl;
+      margin-bottom: 16px;
+    }
+
+    .dish-modal-desc {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .dish-modal-price {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .dish-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.4rem;
+      cursor: none;
+    }
+
+    .btn-reserve {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 14px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    .btn-reserve:hover {
+      background: var(--gold-light);
+    }
+
+    /* ── LOCATION ── */
+    #location {
+      padding: 120px 60px;
+      background: var(--dark-2);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .map-placeholder {
+      height: 400px;
+      background: var(--dark-3);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-placeholder iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: saturate(0.5) brightness(0.6);
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .hours-note {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .directions-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: none;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      margin-top: 24px;
+    }
+
+    .directions-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ── NEWSLETTER ── */
+    #newsletter {
+      padding: 80px 60px;
+      background: linear-gradient(135deg, rgba(4, 120, 87, 0.15) 0%, rgba(30, 58, 138, 0.15) 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+
+    .newsletter-sub {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background: var(--dark-3);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-right: none;
+      color: var(--text-light);
+      padding: 14px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      cursor: none;
+      transition: border-color 0.3s;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--gold);
+    }
+
+    .newsletter-form button {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 14px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: none;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background: var(--gold-light);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-2);
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 80px 60px 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand p {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+    }
+
+    .footer-title {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 240, 0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .halal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(4, 120, 87, 0.5);
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--emerald-light);
+      margin-top: 20px;
+    }
+
+    .payment-icons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .payment-icon {
+      background: var(--dark-3);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-copy span {
+      color: var(--gold);
+    }
+
+    /* ── BACK TO TOP ── */
+    #back-to-top {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--gold);
+      background: rgba(10, 10, 8, 0.8);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s, background 0.3s;
+      backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #back-to-top:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 8, 0.95);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(20px);
+    }
+
+    #lightbox.show {
+      display: flex;
+    }
+
+    #lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      animation: lightbox-in 0.3s var(--ease-out);
+    }
+
+    @keyframes lightbox-in {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: none;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10, 10, 8, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    #lb-prev {
+      left: 24px;
+    }
+
+    #lb-next {
+      right: 24px;
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── MOBILE NAV ── */
+    #mobile-nav {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    #mobile-nav.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--ivory);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    #mobile-nav a:hover {
+      color: var(--gold);
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav {
+        padding: 20px 32px;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      #story,
+      #menu,
+      #chefs,
+      #ambiance,
+      #testimonials,
+      #reservation,
+      #location,
+      #newsletter {
+        padding: 80px 32px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .chefs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .masonry-grid {
+        columns: 2;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-text,
+      .timeline-item:nth-child(even) .timeline-text {
+        text-align: left;
+        order: 2;
+      }
+
+      .timeline-item:nth-child(even) .timeline-image {
+        order: 1;
+      }
+
+      .timeline-dot {
+        left: 20px;
+      }
+
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dish-modal-card {
+        grid-template-columns: 1fr;
+      }
+
+      .dish-modal-img {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chefs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .masonry-grid {
+        columns: 1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: 1;
+      }
+
+      .seating-options {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form input {
+        border-right: 1px solid rgba(212, 175, 55, 0.2);
+        border-bottom: none;
+      }
+
+      nav.scrolled {
+        padding: 14px 20px;
+      }
+
+      #story,
+      #menu,
+      #chefs,
+      #ambiance,
+      #testimonials,
+      #reservation,
+      #location,
+      #newsletter {
+        padding: 60px 20px;
+      }
+
+      footer {
+        padding: 60px 20px 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-track {
+        animation: none;
+      }
+
+      .particle {
+        display: none;
+      }
+
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-f" id="cursorF"></div>
+  <!-- CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
 
-<!-- LOADER -->
-<div class="loader" id="loader">
-  <div class="loader-logo">Stir Crazy</div>
-  <div class="loader-sub">Fine Dining · Karachi</div>
-  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
-</div>
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress"></div>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#home" class="nav-logo"><em>Stir</em>Crazy</a>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#menu">Menu</a></li>
-    <li><a href="#about">Story</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
-  </ul>
-  <button class="nav-btn" onclick="scrollTo('#reservation')">Reserve a Table</button>
-  <button class="hamburger" id="ham" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="preloader-wrapper">
+      <img src="logo.png" alt="Logo" class="preloader-img">
+
+      <!-- <div id="preloader-logo"></div>
+      <div id="preloader-tag" style="font-family: 'Noto Nastaliq Urdu', serif; margin-top: 10px; align-items: center;">
+        ذائقہ کراچی</div> -->
+
+      <div class="preloader-bar">
+        <div class="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="Zaika-e-Karachi Logo" style="height: 50px; width: auto; object-fit: contain;">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#chefs">Chefs</a></li>
+      <li><a href="#ambiance">Ambiance</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openReservation()">Reserve a Table</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div id="mobile-nav">
+    <a href="#story" onclick="toggleMobileNav()">Our Story</a>
+    <a href="#menu" onclick="toggleMobileNav()">Menu</a>
+    <a href="#chefs" onclick="toggleMobileNav()">Chefs</a>
+    <a href="#ambiance" onclick="toggleMobileNav()">Ambiance</a>
+    <a href="#reservation" onclick="toggleMobileNav()">Reserve</a>
+    <a href="#location" onclick="toggleMobileNav()">Location</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div id="hero-fallback"></div>
+    <video id="hero-video" autoplay muted loop playsinline
+      poster="https://images.unsplash.com/photo-1631515242808-497c3fbd3972?w=1920&q=80">
+      <!-- Video source would go here in production -->
+    </video>
+    <div class="hero-overlay"></div>
+
+    <!-- SVG Truck Art Top Decoration -->
+    <div style="position:absolute;top:0;left:0;right:0;z-index:2;opacity:0.4;pointer-events:none;">
+      <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+        style="width:100%;height:40px;">
+        <path d="M0,20 Q180,0 360,20 Q540,40 720,20 Q900,0 1080,20 Q1260,40 1440,20 L1440,0 L0,0 Z" fill="#d4af37"
+          opacity="0.3" />
+        <path
+          d="M0,30 Q90,10 180,30 Q270,50 360,30 Q450,10 540,30 Q630,50 720,30 Q810,10 900,30 Q990,50 1080,30 Q1170,10 1260,30 Q1350,50 1440,30 L1440,0 L0,0 Z"
+          fill="#d4af37" opacity="0.15" />
+        <!-- Decorative diamonds -->
+        <polygon points="360,20 368,12 376,20 368,28" fill="#d4af37" opacity="0.5" />
+        <polygon points="720,20 728,12 736,20 728,28" fill="#d4af37" opacity="0.5" />
+        <polygon points="1080,20 1088,12 1096,20 1088,28" fill="#d4af37" opacity="0.5" />
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="hero-eyebrow">Est. 2024 — Karachi, Pakistan</div>
+      <h1 class="hero-title" id="hero-title">ZAIKA E <br><span>KARACHI</span></h1>
+      <p class="hero-tagline" id="hero-tagline">
+        Where Tradition Meets Taste
+        <span class="hero-tagline-urdu">جہاں روایت ذائقے سے ملتی ہے</span>
+      </p>
+      <div class="hero-actions" id="hero-actions">
+        <button class="btn-primary" onclick="openReservation()">
+          <i class="fa-regular fa-calendar"></i> Reserve a Table
+        </button>
+        <a href="#menu" class="btn-outline">
+          <i class="fa-solid fa-utensils"></i> View Menu
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" id="hero-scroll">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+
+    <button class="video-control" id="video-control" onclick="toggleVideo()">
+      <i class="fa-solid fa-pause" id="video-icon"></i>
+    </button>
+  </section>
+
+  <!-- TRUCK ART DIVIDER -->
+  <div class="truck-art-border">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+      style="width:100%;height:60px;background:var(--dark);">
+      <path
+        d="M0,30 L60,10 L120,30 L180,10 L240,30 L300,10 L360,30 L420,10 L480,30 L540,10 L600,30 L660,10 L720,30 L780,10 L840,30 L900,10 L960,30 L1020,10 L1080,30 L1140,10 L1200,30 L1260,10 L1320,30 L1380,10 L1440,30 L1440,60 L0,60 Z"
+        fill="var(--dark-2)" />
+      <path
+        d="M0,30 L60,10 L120,30 L180,10 L240,30 L300,10 L360,30 L420,10 L480,30 L540,10 L600,30 L660,10 L720,30 L780,10 L840,30 L900,10 L960,30 L1020,10 L1080,30 L1140,10 L1200,30 L1260,10 L1320,30 L1380,10 L1440,30"
+        stroke="#d4af37" stroke-width="1" fill="none" opacity="0.4" />
+      <!-- Paisley accents -->
+      <circle cx="720" cy="20" r="4" fill="#d4af37" opacity="0.6" />
+      <circle cx="360" cy="20" r="3" fill="#d4af37" opacity="0.4" />
+      <circle cx="1080" cy="20" r="3" fill="#d4af37" opacity="0.4" />
+    </svg>
+  </div>
+
+  <!-- STORY SECTION -->
+  <section id="story">
+    <div class="story-inner">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Our Heritage</span>
+        <h2 class="section-title">A Legacy of Flavour
+          <span class="section-title-urdu">ذائقے کی وراثت</span>
+        </h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="timeline">
+        <!-- 1947 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-text">
+            <div class="timeline-year">1947</div>
+            <h3 class="timeline-title">Recipes from the Heart of Pakistan</h3>
+            <p class="timeline-desc">When the subcontinent divided, our founders carried more than belongings — they
+              carried handwritten recipes from generations of Pakistani's finest khansamas. The secret spice blends, the
+              slow-cooked nihari, the dough-work passed down through women's hands — all crossed the border safely
+              tucked in memory.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="https://lh3.googleusercontent.com/proxy/pNT1myEizmKK21VD1bYwNnqtbsIP4r_AjqJ4zNi6mWmLfTn2MysaezPAMy1QN1nHy6m2lLaFe8geMKVmu7HUbiDXGkimhBrkRZ1hljWpn4Czd1Z72Wv3MnFQ_GMsIEK9ILyZjoXreA" alt="Heritage"
+              loading="lazy">
+            <div class="timeline-dot" style="top:50%;"></div>
+          </div>
+        </div>
+        <!-- 1960s -->
+        <div class="timeline-item reveal">
+          <div class="timeline-image">
+            <img src="https://newlinesmag.com/wp-content/uploads/Karachistreetfoodweb.jpg" alt="Street Food"
+              loading="lazy">
+            <div class="timeline-dot" style="top:50%;"></div>
+          </div>
+          <div class="timeline-text">
+            <div class="timeline-year">2020</div>
+            <h3 class="timeline-title">Karachi's Street Food Revolution</h3>
+            <p class="timeline-desc">The streets of Karachi became our classroom. Bun kabab stalls at Burns Road, karahi
+              woks blazing on tawa counters, the sweet chaos of Sunday morning halwa puri breakfasts. Our family
+              absorbed it all — the bold flavours, the communal dining, the theatre of Pakistani street cooking.</p>
+          </div>
+        </div>
+        <!-- 1980s -->
+        <div class="timeline-item reveal">
+          <div class="timeline-text">
+            <div class="timeline-year">2025</div>
+            <h3 class="timeline-title">The Fusion Experiments Begin</h3>
+            <p class="timeline-desc">A new generation brought curiosity. What if ancestral Mughal techniques met the
+              freshness of Sindhi coastal flavours? What if truck art aesthetics — bold, geometric, unapologetic —
+              informed a dining environment? The experiments began in a home kitchen and never really stopped.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80" alt="Kitchen Experiments"
+              loading="lazy">
+            <div class="timeline-dot" style="top:50%;"></div>
+          </div>
+        </div>
+        <!-- 2024 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-image">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="STIR CRAZY Opens"
+              loading="lazy">
+            <div class="timeline-dot" style="top:50%;"></div>
+          </div>
+          <div class="timeline-text">
+            <div class="timeline-year">2026</div>
+            <h3 class="timeline-title">STIR CRAZY Opens its Doors</h3>
+            <p class="timeline-desc">At last, the vision crystallised. A restaurant where grandmothers' recipes meet
+              fine-dining technique. Where hand-ground spice blends are non-negotiable. Where every dish tells a story
+              of migration, memory, and the stubborn pride of Pakistani culinary identity. Welcome to STIR CRAZY.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUCK ART DIVIDER -->
+  <div class="truck-art-border">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+      style="width:100%;height:60px;background:var(--dark-2);">
+      <path
+        d="M0,30 C120,0 240,60 360,30 C480,0 600,60 720,30 C840,0 960,60 1080,30 C1200,0 1320,60 1440,30 L1440,60 L0,60 Z"
+        fill="var(--dark)" />
+      <path d="M0,30 C120,0 240,60 360,30 C480,0 600,60 720,30 C840,0 960,60 1080,30 C1200,0 1320,60 1440,30"
+        stroke="#d4af37" stroke-width="1" fill="none" opacity="0.3" />
+      <circle cx="360" cy="30" r="5" fill="#d4af37" opacity="0.5" />
+      <circle cx="720" cy="30" r="5" fill="#d4af37" opacity="0.5" />
+      <circle cx="1080" cy="30" r="5" fill="#d4af37" opacity="0.5" />
+    </svg>
+  </div>
+
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">The Dastarkhwan</span>
+      <h2 class="section-title">Our Menu
+        <span class="section-title-urdu">ہمارا مینو</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="menu-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="bbq">BBQ &amp; Grill</button>
+      <button class="filter-btn" data-filter="karahi">Karahi Specials</button>
+      <button class="filter-btn" data-filter="rice">Rice &amp; Biryani</button>
+      <button class="filter-btn" data-filter="street">Street Food</button>
+      <button class="filter-btn" data-filter="dessert">Desserts &amp; Meetha</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- GALLERY CAROUSEL -->
+  <section id="gallery-carousel">
+    <div class="carousel-track-wrapper" id="carousel-wrapper">
+      <div class="carousel-track" id="carousel-track">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUCK ART DIVIDER -->
+  <div class="truck-art-border">
+    <svg viewBox="0 0 1440 50" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+      style="width:100%;height:50px;background:var(--dark-3);">
+      <rect x="0" y="0" width="1440" height="50" fill="var(--dark-2)" />
+      <path
+        d="M0,25 L40,10 L80,25 L120,10 L160,25 L200,10 L240,25 L280,10 L320,25 L360,10 L400,25 L440,10 L480,25 L520,10 L560,25 L600,10 L640,25 L680,10 L720,25 L760,10 L800,25 L840,10 L880,25 L920,10 L960,25 L1000,10 L1040,25 L1080,10 L1120,25 L1160,10 L1200,25 L1240,10 L1280,25 L1320,10 L1360,25 L1400,10 L1440,25"
+        stroke="#d4af37" stroke-width="0.8" fill="none" opacity="0.25" />
+    </svg>
+  </div>
+
+  <!-- CHEFS SECTION -->
+  <section id="chefs">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">The Masters</span>
+      <h2 class="section-title">Chef's Table
+        <span class="section-title-urdu">باورچی کی میز</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="chefs-grid">
+      <div class="chef-card reveal">
+        <div class="chef-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583394293214-0b94c2c5e3e6?w=600&q=80" alt="Chef Tariq Mahmood"
+            loading="lazy">
+        </div>
+        <div class="chef-name">Chef Tariq Mahmood</div>
+        <div class="chef-title">Executive Head Chef</div>
+        <div class="chef-specialty">Specialty: Dum Biryani &amp; Mughal Curries</div>
+        <p class="chef-quote">"Every grain of rice in our biryani is a small prayer. We don't rush it. We honour it."
+        </p>
+      </div>
+      <div class="chef-card reveal" style="transition-delay:0.15s">
+        <div class="chef-img-wrap">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="Chef Sadia Noor"
+            loading="lazy">
+        </div>
+        <div class="chef-name">Chef Sadia Noor</div>
+        <div class="chef-title">Head of Karahi & Gravies</div>
+        <div class="chef-specialty">Specialty: Karahi &amp; Slow-Cooked Sauces</div>
+        <p class="chef-quote">"My grandmother's karahi recipe has 11 spices. I know all 11. The 12th is love — and that
+          one I added myself."</p>
+      </div>
+      <div class="chef-card reveal" style="transition-delay:0.3s">
+        <div class="chef-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Chef Imran Baloch"
+            loading="lazy">
+        </div>
+        <div class="chef-name">Chef Imran Baloch</div>
+        <div class="chef-title">Master of the Tandoor</div>
+        <div class="chef-specialty">Specialty: Tandoori Grills &amp; BBQ</div>
+        <p class="chef-quote">"The tandoor doesn't lie. It gives you exactly what you put in — so we put in the best."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIANCE GALLERY -->
+  <section id="ambiance">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">The Space</span>
+      <h2 class="section-title">Our Ambiance
+        <span class="section-title-urdu">ہمارا ماحول</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="masonry-grid" id="masonry-grid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">What They Say</span>
+      <h2 class="section-title">Voices of our Guests
+        <span class="section-title-urdu">مہمانوں کی آوازیں</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="testimonials-wrap" id="testimonials-wrap">
+      <!-- Injected by JS -->
+    </div>
+    <div class="testimonial-dots" id="testimonial-dots"></div>
+  </section>
+
+  <!-- RESERVATION SECTION -->
+  <section id="reservation">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Book Your Evening</span>
+      <h2 class="section-title">Reserve a Table
+        <span class="section-title-urdu">میز بک کریں</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reservation-inner reveal">
+      <form id="reservation-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="res-name">Full Name</label>
+            <input type="text" id="res-name" placeholder="Hamza Ahmed" autocomplete="name">
+            <span class="form-error" id="err-name">Please enter your full name (3–50 characters)</span>
+          </div>
+          <div class="form-group">
+            <label for="res-phone">Phone Number</label>
+            <input type="tel" id="res-phone" placeholder="0300-1234567" autocomplete="tel">
+            <span class="form-error" id="err-phone">Enter a valid Pakistani mobile number</span>
+          </div>
+          <div class="form-group">
+            <label for="res-email">Email Address</label>
+            <input type="email" id="res-email" placeholder="hamza@email.com" autocomplete="email">
+            <span class="form-error" id="err-email">Please enter a valid email address</span>
+          </div>
+          <div class="form-group">
+            <label for="res-guests">Number of Guests</label>
+            <select id="res-guests">
+              <option value="">Select guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7">7 Guests</option>
+              <option value="8">8 Guests — Private Dining Available</option>
+              <option value="10">10 Guests — Private Dining Available</option>
+              <option value="12">12 Guests — Private Dining Available</option>
+              <option value="15">15 Guests — Private Dining Available</option>
+              <option value="20">20 Guests — Private Dining Available</option>
+            </select>
+            <span class="form-note" id="guests-note" style="display:none"><i class="fa-solid fa-crown"></i> Private
+              dining room available for your party</span>
+            <span class="form-error" id="err-guests">Please select number of guests</span>
+          </div>
+          <div class="form-group">
+            <label for="res-date">Reservation Date</label>
+            <input type="date" id="res-date">
+            <span class="form-error" id="err-date">Please select a date within the next 3 months</span>
+          </div>
+          <div class="form-group">
+            <label for="res-time">Dining Time</label>
+            <select id="res-time">
+              <option value="">Select time</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+              <option value="21:30">9:30 PM</option>
+              <option value="22:00">10:00 PM</option>
+              <option value="22:30">10:30 PM</option>
+            </select>
+            <span class="form-error" id="err-time">Please select a dining time</span>
+          </div>
+          <div class="form-group full">
+            <label>Seating Preference</label>
+            <div class="seating-options">
+              <div class="seating-option" onclick="selectSeating(this,'standard')">
+                <input type="radio" name="seating" value="standard" id="seat-standard">
+                <label for="seat-standard">
+                  <i class="fa-solid fa-chair"></i>
+                  Standard Dining
+                </label>
+              </div>
+              <div class="seating-option" onclick="selectSeating(this,'window')">
+                <input type="radio" name="seating" value="window" id="seat-window">
+                <label for="seat-window">
+                  <i class="fa-regular fa-window-maximize"></i>
+                  Window Table
+                </label>
+              </div>
+              <div class="seating-option" onclick="selectSeating(this,'booth')">
+                <input type="radio" name="seating" value="booth" id="seat-booth">
+                <label for="seat-booth">
+                  <i class="fa-solid fa-couch"></i>
+                  Private Booth
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="res-notes">Special Requests <span
+                style="color:var(--text-muted);font-size:0.65rem;letter-spacing:0.05em;text-transform:none;">(Optional)</span></label>
+            <textarea id="res-notes" placeholder="Allergies, celebrations, dietary requirements, special occasions..."
+              maxlength="500"></textarea>
+            <div class="char-count"><span id="char-count">0</span>/500</div>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <span class="btn-text"><i class="fa-regular fa-calendar-check"></i> Confirm Reservation</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="newsletter-inner reveal">
+      <span class="section-eyebrow">Join the Circle</span>
+      <h2 class="newsletter-title">The Dastarkhwan</h2>
+      <p class="newsletter-sub">Exclusive recipes, early access to themed nights, and the stories behind our dishes —
+        straight to your inbox.</p>
+      <div class="newsletter-form">
+        <input type="email" id="nl-email" placeholder="Your email address" autocomplete="email">
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Find Us</span>
+      <h2 class="section-title">Location &amp; Contact
+        <span class="section-title-urdu">رابطہ</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="location-grid">
+      <div class="map-placeholder reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.934!2d67.0300!3d24.8607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33d010ffff%3A0x0!2sClifton%2C+Karachi%2C+Pakistan!5e0!3m2!1sen!2s!4v0"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="reveal">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Plot 47, Block 5, Clifton<br>Karachi, Sindh 75600, Pakistan</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="contact-label">Reservations</div>
+            <div class="contact-value">+92 300 7847 2739</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-regular fa-clock"></i></div>
+          <div>
+            <div class="contact-label">Dining Hours</div>
+            <div class="contact-value">Monday – Sunday<br>7:00 PM – 1:00 AM</div>
+            <div class="hours-note"><i class="fa-solid fa-moon"></i> Ramadan: Iftar Special 6:30 PM – 3:00 AM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">reservations@stircrazy.pk</div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Clifton,Karachi" target="_blank" class="directions-btn">
+          <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <img src="logo.png" alt="Zaika-e-Karachi Logo" style="height: 50px; width: auto; object-fit: contain;">
+        </a>
+        <div class="halal-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"
+              fill="currentColor" />
+          </svg>
+          Halal Certified — Zabiha
+        </div>
+        <div class="payment-icons">
+          <div class="payment-icon">CASH</div>
+          <div class="payment-icon">VISA</div>
+          <div class="payment-icon">MC</div>
+          <div class="payment-icon">JAZZCASH</div>
+          <div class="payment-icon">EASYPAISA</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">The Menu</a></li>
+          <li><a href="#chefs">Our Chefs</a></li>
+          <li><a href="#ambiance">Gallery</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Reserve</div>
+        <ul class="footer-links">
+          <li><a href="#reservation">Book a Table</a></li>
+          <li><a href="#reservation">Private Events</a></li>
+          <li><a href="#reservation">Chef's Table</a></li>
+          <li><a href="#reservation">Corporate Dining</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">reservations@stircrazy.pk</a></li>
+          <li><a href="#">+92 300 7847 2739</a></li>
+        </ul>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2024 <span>STIR CRAZY</span>. Crafted with Zaiqa in Pakistan.</div>
+      <div class="footer-copy">Designed for the love of Pakistani cuisine.</div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa-solid fa-chevron-up"></i>
   </button>
-</nav>
 
-<!-- MOBILE MENU -->
-<div class="mob-menu" id="mobMenu">
-  <a href="#home" onclick="closeMenu()">Home</a>
-  <a href="#menu" onclick="closeMenu()">Menu</a>
-  <a href="#about" onclick="closeMenu()">Our Story</a>
-  <a href="#gallery" onclick="closeMenu()">Gallery</a>
-  <a href="#reservation" onclick="closeMenu()">Reserve</a>
-</div>
+  <!-- SUCCESS MODAL -->
+  <div id="success-modal">
+    <div class="success-card">
+      <svg class="success-check" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="28" />
+        <polyline points="18,30 26,38 42,22" />
+      </svg>
+      <div class="success-urdu">شکریہ</div>
+      <h3 class="success-title">Reservation Confirmed</h3>
+      <p class="success-msg">Your table at STIR CRAZY is confirmed. We've sent the details to your phone and email. We
+        look forward to welcoming you.</p>
+      <div class="reservation-id" id="res-id">SC-000000</div>
+      <div class="success-actions">
+        <a href="#" class="cal-btn"><i class="fa-brands fa-google"></i> Add to Google Cal</a>
+        <a href="#" class="cal-btn"><i class="fa-regular fa-calendar"></i> Outlook</a>
+      </div>
+      <button class="success-close" onclick="closeSuccessModal()">Done</button>
+    </div>
+  </div>
 
-<!-- ===================== HOME ===================== -->
-<section class="hero" id="home">
-  <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=90&auto=format&fit=crop" alt="Fine dining">
-    <div class="hero-ov"></div>
-  </div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">Est. 2026 — Karachi, Pakistan</p>
-    <h1 class="hero-h1">Where <em>Taste</em><br>Becomes<br>Art.</h1>
-    <p class="hero-desc">An intimate fine dining experience where classical French technique meets the bold soul of modern cuisine.</p>
-    <div class="hero-btns">
-      <button class="btn-gold" onclick="scrollTo('#menu')">Explore Menu</button>
-      <button class="btn-outline" onclick="scrollTo('#reservation')">Book a Table</button>
-    </div>
-  </div>
-  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
-  <div class="hero-stats">
-    <div><div class="stat-num" data-target="12">0</div><div class="stat-lbl">Years</div></div>
-    <div><div class="stat-num" data-target="3">0</div><div class="stat-lbl">Michelin Stars</div></div>
-    <div><div class="stat-num" data-target="48">0</div><div class="stat-lbl">Dishes</div></div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track" id="mtrack">
-    <span class="marquee-item">Fine Dining</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Seasonal Menu</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Private Events</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Chef's Table</span><span class="marquee-item">✦</span>
-  
-    <span class="marquee-item">Tasting Menu</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Fine Dining</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Seasonal Menu</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Private Events</span><span class="marquee-item">✦</span>
-    <span class="marquee-item">Chef's Table</span><span class="marquee-item">✦</span>
-   
-    <span class="marquee-item">Tasting Menu</span><span class="marquee-item">✦</span>
-  </div>
-</div>
-
-<!-- ABOUT TEASER -->
-<section class="about-grid" id="about" style="background:var(--dark2);">
-  <div class="about-img-wrap reveal">
-    <img class="about-img-main" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=900&q=85&auto=format&fit=crop" alt="Chef Antoine">
-    <img class="about-img-accent" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=85&auto=format&fit=crop" alt="Dish">
-  </div>
-  <div>
-    <p class="sec-eye reveal">Our Story</p>
-    <h2 class="sec-title reveal d1">Crafted with<br><em>Passion</em> &<br>Precision.</h2>
-    <div class="gold-line reveal d2"></div>
-    <p class="about-text reveal d2">Born from a single belief — that every meal should feel like a memory. Our kitchen is led by Chef Antoine Moreau, trained at Le Cordon Bleu Paris, who brings 20 years of culinary mastery to every plate.</p>
-    <p class="about-text reveal d3">We source ingredients from local farms within 50 miles, partnering with seasonal producers to ensure every dish carries the freshness and story of the land it came from.</p>
-    <div class="reveal d3">
-      <div class="about-sign"> Hamza Haroon <div>
-      <div class="about-sign-role">Executive Chef & Founder</div>
-    </div>
-    <!-- <div style="margin-top:32px;" class="reveal d4">
-      <button class="btn-outline" onclick="showPage('about-page')">Our Full Story</button>
-    </div> -->
-  </div>
-</section>
-
-<!-- MENU SECTION -->
-<section id="menu">
-  <div class="menu-top">
-    <div>
-      <p class="sec-eye reveal">Culinary Excellence</p>
-      <h2 class="sec-title reveal d1">Our <em>Menu</em></h2>
-    </div>
-    <div class="menu-tabs">
-      <button class="tab active" onclick="filterMenu('all',this)">All</button>
-      <button class="tab" onclick="filterMenu('starter',this)">Starters</button>
-      <button class="tab" onclick="filterMenu('main',this)">Mains</button>
-      <button class="tab" onclick="filterMenu('dessert',this)">Desserts</button>
-    </div>
-  </div>
-  <div class="menu-grid" id="menuGrid">
-    <div class="menu-card reveal" data-cat="starter">
-      <img src="https://static01.nyt.com/images/2025/05/14/multimedia/kf-easy-chicken-tacos-gwfh/kf-easy-chicken-tacos-gwfh-mediumSquareAt3X.jpg" alt="Oysters">
-      <div class="menu-card-ov"></div>
-      <div class="menu-card-info">
-        <div class="menu-card-cat">Starter</div>
-        <div class="menu-card-name">Chicken Tacos</div>
-        <div class="menu-card-desc">Fresh Tacos</div>
-        <div class="menu-card-price">3800 PKR</div>
-      </div>
-    </div>
-    <div class="menu-card reveal d1" data-cat="main">
-      <img src="https://iowagirleats.com/wp-content/uploads/2024/09/Perfect-Grilled-Steak-with-Herb-Butter-iowagirleats-Featured-1200x2-1.jpg" alt="Steak">
-      <div class="menu-card-ov"></div>
-      <div class="menu-card-info">
-        <div class="menu-card-cat">Main Course</div>
-        <div class="menu-card-name">Beef Grill Steak</div>
-        <div class="menu-card-desc">Hot Beef Grill Steak Served With herbs</div>
-        <div class="menu-card-price">14,500 PKR</div>
-      </div>
-    </div>
-    <div class="menu-card reveal d2" data-cat="dessert">
-      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=85&auto=format&fit=crop" alt="Soufflé">
-      <div class="menu-card-ov"></div>
-      <div class="menu-card-info">
-        <div class="menu-card-cat">Dessert</div>
-        <div class="menu-card-name">Strawberry Cheese Cake</div>
-        <div class="menu-card-desc">served with vanilla ice cream</div>
-        <div class="menu-card-price">7000 PKR</div>
-      </div>
-    </div>
-    <div class="menu-card reveal" data-cat="starter">
-      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=85&auto=format&fit=crop" alt="Salad">
-      <div class="menu-card-ov"></div>
-      <div class="menu-card-info">
-        <div class="menu-card-cat">Starter</div>
-        <div class="menu-card-name">Caesar  Salad</div>
-        <div class="menu-card-desc">Heirloom tomatoes, burrata, aged balsamic & micro herbs</div>
-        <div class="menu-card-price">2400 PKR</div>
-      </div>
-    </div>
-    <div class="menu-card reveal d1" data-cat="main">
-      <img src="https://assets.biggreenegg.eu/app/uploads/2017/12/05133526/topimage-mango-filled-hamburgers-800x500.jpg" alt="Fish">
-      <div class="menu-card-ov"></div>
-      <div class="menu-card-info">
-        <div class="menu-card-cat">Main Course</div>
-        <div class="menu-card-name">Hot Cheesy HamBurgers</div>
-        <div class="menu-card-desc">Served With Hot Fries</div>
-        <div class="menu-card-price">8600 PKR</div>
-      </div>
-    </div>
-    <div class="menu-card reveal d2" data-cat="dessert">
-      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=85&auto=format&fit=crop" alt="Tart">
-      <div class="menu-card-ov"></div>
-      <div class="menu-card-info">
-        <div class="menu-card-cat">Dessert</div>
-        <div class="menu-card-name">Strawberry Cheese Jar</div>
-        <div class="menu-card-desc">Served With Strawberries And Vanilla Icecream</div>
-        <div class="menu-card-price">2500 PKR</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED DISH -->
-<div class="featured">
-  <div class="featured-img">
-    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=900&q=85&auto=format&fit=crop" alt="Truffle Risotto">
-  </div>
-  <div class="featured-content">
-    <div class="featured-badge reveal"><span>✦ Chef's Signature</span></div>
-    <h2 class="featured-title reveal d1">Black Truffle<br><em>Risotto</em></h2>
-    <p class="featured-desc reveal d2">Carnaroli rice slow-cooked in aged Parmesan broth, finished with shaved Périgord black truffle and 24-month Parmigiano-Reggiano. A dish that defines our philosophy — simplicity elevated to its absolute finest.</p>
-    <div class="featured-details reveal d2">
-      <div class="det-item"><div class="det-label">Preparation</div><div class="det-val">28 minutes</div></div>
-      <div class="det-item"><div class="det-label">Price</div><div class="det-val">12,000 PKR</div></div>
-      <div class="det-item"><div class="det-label">Pairs with</div><div class="det-val">Barolo 2026</div></div>
-      <div class="det-item"><div class="det-label">Serves</div><div class="det-val">1 guest</div></div>
-    </div>
-    <div class="reveal d3">
-      <button class="btn-gold" onclick="scrollTo('#reservation')">Reserve to Experience</button>
-    </div>
-  </div>
-</div>
-
-<!-- GALLERY -->
-<div class="gallery" id="gallery">
-  <div class="gallery-inner">
-    <p class="sec-eye reveal">Visual Journey</p>
-    <h2 class="sec-title reveal d1">A Feast for<br>the <em>Eyes</em></h2>
-  </div>
-  <div class="gallery-track">
-    <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=85&auto=format&fit=crop" alt="Seasonal">
-      <div class="gallery-lbl">Seasonal Platter</div>
-    </div>
-    <div class="gallery-item reveal d1">
-      <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&q=85&auto=format&fit=crop" alt="Toast">
-      <div class="gallery-lbl">Morning Toast</div>
-    </div>
-    <div class="gallery-item reveal d2">
-      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500&q=85&auto=format&fit=crop" alt="Pasta">
-      <div class="gallery-lbl">Pasta Elegance</div>
-    </div>
-    <div class="gallery-item reveal d3">
-      <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=85&auto=format&fit=crop" alt="Spice">
-      <div class="gallery-lbl">Spice & Soul</div>
-    </div>
-    <div class="gallery-item reveal d4">
-      <img src="https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=500&q=85&auto=format&fit=crop" alt="Dessert">
-      <div class="gallery-lbl">Sweet Endings</div>
-    </div>
-    <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=85&auto=format&fit=crop" alt="Cake">
-      <div class="gallery-lbl">Celebration Cake</div>
-    </div>
-    <div class="gallery-item reveal d1">
-      <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=500&q=85&auto=format&fit=crop" alt="Cocktail">
-      <div class="gallery-lbl">Signature Cocktail</div>
-    </div>
-  </div>
-</div>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <p class="sec-eye reveal">Guest Experiences</p>
-  <h2 class="sec-title reveal d1">What Our <em>Guests</em> Say</h2>
-  <div class="test-grid">
-    <div class="test-card reveal">
-      <div class="stars">★★★★★</div>
-      <p class="test-text">"An extraordinary evening. Every course told a story — the truffle risotto alone was worth the journey from London."</p>
-      <div class="test-author">
-       
-        <div><div class="test-name">Sohail Ali</div><div class="test-source">The Times — ★★★★★</div></div>
-      </div>
-    </div>
-    <div class="test-card reveal d1">
-      <div class="stars">★★★★★</div>
-      <p class="test-text">"Chef Ali has an almost spiritual connection to his ingredients. This is not just food — it's an experience that stays with you."</p>
-      <div class="test-author">
-       
-        <div><div class="test-name">Muhammad Usman</div><div class="test-source">Featured</div></div>
-      </div>
-    </div>
-    <div class="test-card reveal d2">
-      <div class="stars">★★★★★</div>
-      <p class="test-text">"The most intimate, beautifully paced dinner I've had in years."</p>
-      <div class="test-author">
-      
-        <div><div class="test-name">Shahid Mehmood</div><div class="test-source"> Traveller</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- RESERVATION / CONTACT -->
-<div class="reservation" id="reservation">
-  <div class="res-img">
-    <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=900&q=85&auto=format&fit=crop" alt="Restaurant interior">
-  </div>
-  <div class="res-form-wrap">
-    <p class="sec-eye reveal">Make a Reservation</p>
-    <h2 class="sec-title reveal d1" style="font-size:42px;margin-bottom:34px;">Reserve a <em>Table</em></h2>
-    <form id="resForm" onsubmit="handleReservation(event)">
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">First Name</label>
-          <input class="form-input" type="text" placeholder="Antoine" required>
+  <!-- DISH MODAL -->
+  <div id="dish-modal">
+    <button class="dish-modal-close" onclick="closeDishModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="dish-modal-card">
+      <img id="dm-img" class="dish-modal-img" src="" alt="">
+      <div class="dish-modal-body">
+        <div>
+          <div class="dish-modal-name" id="dm-name"></div>
+          <div class="dish-modal-urdu" id="dm-urdu"></div>
+          <p class="dish-modal-desc" id="dm-desc"></p>
         </div>
-        <div class="form-group">
-          <label class="form-label">Last Name</label>
-          <input class="form-input" type="text" placeholder="Moreau" required>
+        <div>
+          <div class="dish-modal-price" id="dm-price"></div>
+          <button class="btn-reserve" onclick="closeDishModal();openReservation()">
+            <i class="fa-regular fa-calendar-check"></i> Reserve &amp; Order This Dish
+          </button>
         </div>
       </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input class="form-input" type="email" placeholder="you@example.com" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone Number</label>
-          <input class="form-input" type="tel" placeholder="+92 300 000 0000">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Date</label>
-          <input class="form-input" type="date" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Time</label>
-          <select class="form-input">
-            <option value="">Select time</option>
-            <option>7:00 PM</option><option>7:30 PM</option>
-            <option>8:00 PM</option><option>8:30 PM</option>
-            <option>9:00 PM</option><option>9:30 PM</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Number of Guests</label>
-        <select class="form-input">
-          <option>2 guests</option><option>3 guests</option>
-          <option>4 guests</option><option>5–6 guests</option>
-          <option>Private event (7+)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Special Requests</label>
-        <textarea class="form-input" placeholder="Dietary requirements, occasions, allergies..."></textarea>
-      </div>
-      <button type="submit" class="form-submit" id="resBtn">Confirm Reservation</button>
-      <div class="success-toast" id="resSuccess">
-        <p>✦ Your table is reserved. We look forward to welcoming you.</p>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div>
-      <span class="footer-logo">Stir Crazy</span>
-      <p class="footer-desc">A destination for those who believe that extraordinary meals are the finest form of art. Classical technique, modern soul.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Navigate</h4>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#about">Our Story</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#reservation">Reserve</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Hours</h4>
-      <ul>
-        <li><a href="#">Mon–Thu: 6–10 PM</a></li>
-        <li><a href="#">Fri–Sat: 6–11 PM</a></li>
-        <li><a href="#">Sunday: Closed</a></li>
-        <li><a href="#" style="color:var(--gold)">Chef's Table: Daily</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Visit Us</h4>
-      <ul>
-        <li><a href="#">12 Clifton Road</a></li>
-        <li><a href="#">Karachi, Pakistan</a></li>
-        <li><a href="#">+92 21 3456 7890</a></li>
-        <li><a href="#">hello@stircrazy.pk</a></li>
-      </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Stir Crazy Fine Dining, Karachi. All rights reserved.</p>
-    <div class="footer-social">
-      <a href="#">Instagram</a>
-      <a href="#">Facebook</a>
-      
-    </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-nav" id="lb-prev" onclick="lightboxNav(-1)"><i
+        class="fa-solid fa-chevron-left"></i></button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="lightbox-nav" id="lb-next" onclick="lightboxNav(1)"><i
+        class="fa-solid fa-chevron-right"></i></button>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
-</footer>
 
-<script>
-// ── CURSOR ──────────────────────────────────────────
-const cur = document.getElementById('cursor');
-const curF = document.getElementById('cursorF');
-let mx=0,my=0,fx=0,fy=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX; my=e.clientY;
-  cur.style.left=mx+'px'; cur.style.top=my+'px';
-});
-(function animCur(){
-  fx+=(mx-fx)*.11; fy+=(my-fy)*.11;
-  curF.style.left=fx+'px'; curF.style.top=fy+'px';
-  requestAnimationFrame(animCur);
-})();
-document.querySelectorAll('a,button,.menu-card,.gallery-item,.test-card,.team-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>curF.classList.add('hov'));
-  el.addEventListener('mouseleave',()=>curF.classList.remove('hov'));
-});
+  <script>
+    // ── DATA ──────────────────────────────────────────────────────────
+    const dishes = [
+      { id: 1, name: 'Chicken Karahi', urdu: 'چکن کڑاہی', desc: 'Slow-cooked in a copper wok with hand-ground tomato masala, Lahori spices, and fresh ginger — the timeless Pakistani classic.', price: '₨ 1,450', spice: 3, cat: 'karahi', badge: 'Chef\'s Special', time: '30 mins', img: 'https://www.schweboo.com/beyond/wp-content/uploads/2023/12/chicken-karahi-e1702821016992.jpg', ingredients: 'Tomatoes, ginger, coriander, green chili, hand-ground spice blend' },
+      { id: 2, name: 'Mutton Biryani', urdu: 'مٹن بریانی', desc: 'Dum-style biryani with bone-in mutton slow-cooked in aged basmati, saffron, and kewra water. A complete meal in one pot.', price: '₨ 1,950', spice: 2, cat: 'rice', badge: 'Truck Art Special', time: '60 mins', img: 'https://www.andy-cooks.com/cdn/shop/articles/20231014063236-andy-20cooks-20-20mutton-20biryani-20lamb.jpg?v=1697355344', ingredients: 'Aged basmati, mutton, saffron, kewra water, fried onions, yoghurt' },
+      { id: 3, name: 'Seekh Kebab', urdu: 'سیخ کباب', desc: 'Hand-minced beef mixed with fresh herbs and hand-ground charcoal spices, skewered and grilled over live coals.', price: '₨ 750', spice: 2, cat: 'bbq', time: '20 mins', img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjmg11rPXz5stNVlz829QMX5EMNkC6-vmTgaZla9zwo0bJtOD9kbEeGnuUWRnDzwoesRT9ULri3q7U00sfXpfZqvAc2iqsfs80MGDdZ5tkJu2rLMv5oiR9GLfPJzr8Q4GEcvlYGtfC1bPQ/s2000/IMG_20210330_221306_compress86.jpg', ingredients: 'Minced beef, fresh coriander, green chili, onion, charcoal grilled' },
+      { id: 4, name: 'Beef Nihari', urdu: 'بیف نہاری', desc: 'Delhi-origin slow-cooked shank stew simmered for 8 hours with nihari masala. Garnished with ginger julienne and crispy fried onions.', price: '₨ 1,650', spice: 3, cat: 'karahi', badge: 'Chef\'s Special', time: '8 hrs slow cook', img: 'https://evakitchen.pk/wp-content/uploads/2017/10/nihari.jpg', ingredients: 'Beef shank, nihari masala, ginger, fried onions, ghee tempering' },
+      { id: 5, name: 'Chapli Kebab', urdu: 'چپلی کباب', desc: 'Peshawari flat minced patties with pomegranate seeds and tomato slices, pan-fried in rendered tallow for that authentic NW Frontier taste.', price: '₨ 680', spice: 2, cat: 'bbq', time: '18 mins', img: 'https://www.flourandspiceblog.com/wp-content/uploads/2024/11/IMG_4002.jpg', ingredients: 'Beef mince, pomegranate seeds, tomato, coriander, tallow fried' },
+      { id: 6, name: 'Haleem', urdu: 'حلیم', desc: 'Slow-cooked wheat, lentils, and pulled beef blended to a silky stew — finished with fried onions, ginger, and green chili. A Hyderabadi legacy.', price: '₨ 950', spice: 2, cat: 'karahi', time: '5 hrs slow cook', img: 'https://www.thedeliciouscrescent.com/wp-content/uploads/2020/08/Haleem-6-500x500.jpg', ingredients: 'Wheat, lentils, beef, crispy onions, ginger, lemon, fresh coriander' },
+      { id: 7, name: 'Chicken Biryani', urdu: 'چکن بریانی', desc: 'Aromatic Karachi-style biryani with bone-in chicken marinated in whole spices and yoghurt, layered with saffron-laced basmati.', price: '₨ 1,250', spice: 2, cat: 'rice', time: '45 mins', img: 'https://www.sadia-life.com/media/nyrjqv4j/6-chicken-biryani-web.jpg', ingredients: 'Basmati rice, chicken, yoghurt marinade, whole spices, saffron milk' },
+      { id: 8, name: 'Gol Gappay', urdu: 'گول گپے', desc: 'Crispy semolina shells filled with spiced chickpeas and tamarind water — Karachi\'s beloved street food served at the table.', price: '₨ 450', spice: 1, cat: 'street', time: 'Instant', img: 'https://t4.ftcdn.net/jpg/02/06/85/25/360_F_206852564_DaFrKUw71tfoCrk2TnEz7NNda9g0G6hK.jpg', ingredients: 'Semolina shells, chickpeas, tamarind water, mint, cumin, green chili' },
+      { id: 9, name: 'Aloo Chaat', urdu: 'آلو چاٹ', desc: 'Crispy potato cubes tossed in tamarind chutney, green chutney, yoghurt, and chaat masala. The ultimate Pakistani appetiser.', price: '₨ 380', spice: 2, cat: 'street', time: '15 mins', img: 'https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/aloo_chaat_39985_16x9.jpg', ingredients: 'Potatoes, tamarind chutney, yoghurt, chaat masala, pomegranate' },
+      { id: 10, name: 'Tandoori Roti', urdu: 'تندوری روٹی', desc: 'Whole wheat roti fired in our 800°C clay tandoor. Crispy outside, pillowy inside — the non-negotiable companion to every karahi.', price: '₨ 80', spice: 0, cat: 'rice', time: '5 mins', img: 'https://courtyardcafe.pk/wp-content/uploads/2024/06/Tandoori-Roti-1.jpeg', ingredients: 'Whole wheat flour, water, salt — fired in clay tandoor' },
+      { id: 11, name: 'Kheer', urdu: 'کھیر', desc: 'Slow-cooked rice pudding reduced for hours with full-fat milk, cardamom, rose water, and a crown of pistachio slivers.', price: '₨ 380', spice: 0, cat: 'dessert', time: '2 hrs slow cook', img: 'https://mypahadidukan.com/cdn/shop/articles/Kesar_Kheer_Recipe_ad0e3b6b-d2aa-45b9-89e0-a7e986ea0bec.jpg?v=1761216555', ingredients: 'Basmati rice, full-fat milk, cardamom, rose water, pistachio, silver leaf' },
+      { id: 12, name: 'Gulab Jamun', urdu: 'گلاب جامن', desc: 'Deep-fried milk-solid dumplings soaked in rose and cardamom syrup. Our house recipe — served warm with saffron cream.', price: '₨ 350', spice: 0, cat: 'dessert', badge: 'Truck Art Special', time: '20 mins', img: 'https://static.vecteezy.com/system/resources/previews/072/197/996/large_2x/delicious-gulab-jamun-sweet-treats-garnished-with-pistachios-and-rose-petals-in-a-traditional-bowl-photo.jpg', ingredients: 'Milk solids, rose syrup, cardamom, saffron cream garnish' },
+      { id: 13, name: 'Jalebi', urdu: 'جلیبی', desc: 'Freshly fried, crispy-orange spirals soaked in pure sugar syrup — best eaten hot, dripping, and without restraint.', price: '₨ 280', spice: 0, cat: 'dessert', time: '10 mins', img: 'https://sinfullyspicy.com/wp-content/uploads/2014/10/1200-by-1200-images-1-500x500.jpg', ingredients: 'Fermented batter, saffron sugar syrup, rose water' },
+      { id: 14, name: 'Mutton Paye', urdu: 'مٹن پائے', desc: 'Trotters slow-braised for 12 hours in Lahori spices until collagen-rich broth achieves perfect silkiness. A traditional breakfast elevated.', price: '₨ 1,350', spice: 3, cat: 'karahi', time: '12 hrs slow cook', img: 'https://www.foodfusion.com/wp-content/uploads/2025/04/Authentic-Mutton-Paya-Recipe-by-Food-Fusion-1.jpg', ingredients: 'Mutton trotters, Lahori masala, ginger, fried onions, fresh coriander' },
+      { id: 15, name: 'Kulfi', urdu: 'کلفی', desc: 'Hand-churned frozen dessert with pistachio, saffron, and rose — our take on Pakistan\'s original ice cream. Served on a stick.', price: '₨ 420', spice: 0,cat: ' dessert', time: 'Set overnight', img: 'https://spicecravings.com/wp-content/uploads/2026/02/Kulfi-Ice-Cream-New-Featured-2.jpg', ingredients: 'Full-fat milk, pistachio, saffron, rose water, cardamom' },
+    ];
 
-// ── LOADER ──────────────────────────────────────────
-setTimeout(()=>document.getElementById('loader').classList.add('out'), 2400);
+    const testimonials = [
+      { text: 'The nihari at STIR CRAZY is the closest thing I\'ve had to what my mother used to make. That slow-cooked depth is impossible to fake — they have clearly been doing this for generations.', author: 'Samia Riaz', role: 'Food Critic, Dawn News', stars: 5 },
+      { text: 'Every dish arrives like a small performance. The seekh kebab are charcoal-perfect and the biryani is genuinely dum-cooked — not just assembled with rice. Karachi needed this restaurant.', author: 'Arslaan Qureshi', role: 'Founder, EatKarachi Blog', stars: 5 },
+      { text: 'The ambiance is unlike anything in Karachi\'s dining scene — truck art meets fine dining in a way that feels earned rather than gimmicky. The karahi was the best I\'ve had outside a home kitchen.', author: 'Nadia Baig', role: 'Travel & Food Writer', stars: 5 },
+      { text: 'I brought a Lahori delegation here and they were silenced by the biryani. In Lahori circles, that is the highest possible praise. STIR CRAZY is already a Karachi landmark.', author: 'Khalid Mehmood', role: 'CEO, PK Hospitality Group', stars: 5 },
+    ];
 
-// ── NAV SCROLL ──────────────────────────────────────
-window.addEventListener('scroll',()=>{
-  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
-});
+    const galleryImages = [
+      { src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80', caption: 'Main Dining — Copper Accents' },
+      { src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80', caption: 'The Grand Hall — Evening Setting' },
+      { src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80', caption: 'Open Kitchen — Live Karahi Station' },
+      { src: 'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=800&q=80', caption: 'Private Booth — Intimate Dining' },
+      { src: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80', caption: 'Tandoor Corner — The Fire Station' },
+      { src: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80', caption: 'Bar & Chai Lounge' },
+    ];
 
-// ── MOBILE MENU ─────────────────────────────────────
-function toggleMenu(){
-  document.getElementById('ham').classList.toggle('open');
-  document.getElementById('mobMenu').classList.toggle('open');
-}
-function closeMenu(){
-  document.getElementById('ham').classList.remove('open');
-  document.getElementById('mobMenu').classList.remove('open');
-}
+    const carouselImages = [
+      { src: 'https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=800&q=80', caption: 'Karahi in copper' },
+      { src: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=800&q=80', caption: 'Dum biryani, sealed' },
+      { src: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800&q=80', caption: 'Seekh over coals' },
+      { src: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&q=80', caption: 'Nihari — 8 hours slow' },
+      { src: 'https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=800&q=80', caption: 'Chapli from Peshawar' },
+      { src: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=800&q=80', caption: 'Gol gappay plated' },
+      { src: 'https://images.unsplash.com/photo-1571167530149-c1105da4c2f0?w=800&q=80', caption: 'Kheer — rose & pistachio' },
+      { src: 'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=800&q=80', caption: 'Gulab jamun warm' },
+      { src: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800&q=80', caption: 'Haleem — silky slow cook' },
+      { src: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=80', caption: 'Kulfi on stick' },
+    ];
 
-// ── SCROLL TO ───────────────────────────────────────
-function scrollTo(id){
-  document.querySelector(id).scrollIntoView({behavior:'smooth'});
-}
+    // ── INIT ──────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      initCursor();
+      initPreloader();
+      initNav();
+      initScrollProgress();
+      buildMenuGrid();
+      buildCarousel();
+      buildGallery();
+      buildTestimonials();
+      initReservationForm();
+      initReveal();
+      initParticles();
+      initBackToTop();
+      initDateLimits();
+    });
 
-// ── REVEAL ON SCROLL ────────────────────────────────
-const revObs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
-},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-
-// ── STAT COUNTERS ────────────────────────────────────
-function animCount(el,target){
-  let c=0; const step=target/55;
-  const t=setInterval(()=>{
-    c=Math.min(c+step,target);
-    el.textContent=Math.floor(c);
-    if(c>=target)clearInterval(t);
-  },22);
-}
-const statObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      document.querySelectorAll('[data-target]').forEach(el=>animCount(el,+el.dataset.target));
-      statObs.disconnect();
+    // ── CURSOR ──────────────────────────────────────────────────────
+    function initCursor() {
+      const cursor = document.getElementById('cursor');
+      const ring = document.getElementById('cursor-ring');
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+      function animateRing() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+      document.querySelectorAll('a,button,[class*="btn"],[class*="card"],[class*="item"],[class*="option"],[class*="dot"],[class*="filter"]').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      });
     }
-  });
-},{threshold:0.5});
-const heroStats=document.querySelector('.hero-stats');
-if(heroStats) statObs.observe(heroStats);
 
-// ── MENU FILTER ──────────────────────────────────────
-function filterMenu(cat,btn){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.menu-card').forEach(card=>{
-    const show = cat==='all' || card.dataset.cat===cat;
-    card.style.transition='opacity .4s, transform .4s';
-    card.style.opacity = show?'1':'0.1';
-    card.style.transform = show?'scale(1)':'scale(0.96)';
-    card.style.pointerEvents = show?'auto':'none';
-  });
-}
+    // ── PRELOADER ──────────────────────────────────────────────────────
+    function initPreloader() {
+      const pl = document.getElementById('preloader');
+      const logo = document.getElementById('preloader-logo');
+      const tag = document.getElementById('preloader-tag');
+      setTimeout(() => { logo.style.transition = 'opacity 0.6s'; logo.style.opacity = '1'; }, 300);
+      setTimeout(() => { tag.style.transition = 'opacity 0.6s'; tag.style.opacity = '1'; }, 800);
+      setTimeout(() => {
+        pl.style.transition = 'opacity 0.6s, transform 0.6s';
+        pl.style.opacity = '0';
+        pl.style.transform = 'translateY(-20px)';
+        setTimeout(() => { pl.style.display = 'none'; initHeroAnimation(); }, 600);
+      }, 2200);
+    }
 
-// ── RESERVATION FORM ─────────────────────────────────
-function handleReservation(e){
-  e.preventDefault();
-  const btn=document.getElementById('resBtn');
-  btn.textContent='Confirming reservation...';
-  btn.disabled=true;
-  setTimeout(()=>{
-    btn.textContent='✦  Reservation Confirmed';
-    btn.style.background='#1c3a1c';
-    btn.style.color='#6dba6d';
-    document.getElementById('resSuccess').classList.add('show');
-    e.target.querySelectorAll('input,select,textarea').forEach(f=>f.disabled=true);
-  },1600);
-}
+    function initHeroAnimation() {
+      const eyebrow = document.getElementById('hero-eyebrow');
+      const title = document.getElementById('hero-title');
+      const tagline = document.getElementById('hero-tagline');
+      const actions = document.getElementById('hero-actions');
+      const scroll = document.getElementById('hero-scroll');
+      const nav = document.getElementById('navbar');
 
-// ── PARALLAX HERO IMAGE ──────────────────────────────
-window.addEventListener('scroll',()=>{
-  const heroImg=document.querySelector('.hero-bg img');
-  if(heroImg) heroImg.style.transform=`scale(1) translateY(${window.scrollY*0.25}px)`;
-});
+      function animate(el, delay) {
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1)';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, delay);
+      }
+      nav.style.opacity = '0'; nav.style.transform = 'translateY(-20px)';
+      setTimeout(() => { nav.style.transition = 'opacity 0.6s, transform 0.6s'; nav.style.opacity = '1'; nav.style.transform = 'translateY(0)'; }, 100);
+      animate(eyebrow, 200);
+      animate(title, 400);
+      animate(tagline, 600);
+      animate(actions, 800);
+      animate(scroll, 1000);
+    }
 
-// ── HERO TEXT PARALLAX ───────────────────────────────
-window.addEventListener('scroll',()=>{
-  const content=document.querySelector('.hero-content');
-  const stats=document.querySelector('.hero-stats');
-  if(content){
-    const y=window.scrollY;
-    content.style.transform=`translateY(${y*0.3}px)`;
-    content.style.opacity=Math.max(0,1-y/500);
-  }
-  if(stats){
-    stats.style.opacity=Math.max(0,1-window.scrollY/400);
-  }
-});
-</script>
+    // ── NAV ──────────────────────────────────────────────────────────
+    function initNav() {
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      });
+    }
+
+    function toggleMobileNav() {
+      const mn = document.getElementById('mobile-nav');
+      const hb = document.getElementById('hamburger');
+      mn.classList.toggle('open');
+      hb.classList.toggle('active');
+    }
+
+    // ── SCROLL PROGRESS ──────────────────────────────────────────────
+    function initScrollProgress() {
+      const bar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        bar.style.width = pct + '%';
+      });
+    }
+
+    // ── BACK TO TOP ──────────────────────────────────────────────────
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 500);
+      });
+    }
+
+    // ── SPICE SVG ──────────────────────────────────────────────────────
+    function spiceSVG(filled) {
+      return `<svg viewBox="0 0 24 24" fill="${filled ? '#d4af37' : 'none'}" stroke="#d4af37" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.5 2 6 5 6 9c0 3 1.5 5.5 4 7v3c0 .5.5 1 1 1h2c.5 0 1-.5 1-1v-3c2.5-1.5 4-4 4-7 0-4-2.5-7-6-7z"/></svg>`;
+    }
+
+    // ── MENU GRID ──────────────────────────────────────────────────────
+    function buildMenuGrid(filter = 'all') {
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? dishes : dishes.filter(d => d.cat === filter);
+      filtered.forEach((d, i) => {
+        const spices = [1, 2, 3].map(n => spiceSVG(n <= d.spice)).join('');
+        const badgeHTML = d.badge ? `<span class="badge special">${d.badge}</span>` : '';
+        const card = document.createElement('div');
+        card.className = 'dish-card reveal';
+        card.style.transitionDelay = (i * 0.05) + 's';
+        card.onclick = () => openDishModal(d);
+        card.innerHTML = `
+      <div class="dish-image-wrap">
+        <img src="${d.img}" alt="${d.name}" loading="lazy">
+        <div class="dish-overlay">
+          <div class="dish-ingredients"><i class="fa-solid fa-leaf" style="margin-right:6px;font-size:0.65rem;"></i>${d.ingredients}</div>
+        </div>
+        <div class="dish-badges">
+          ${badgeHTML}
+          <span class="badge time"><i class="fa-regular fa-clock" style="margin-right:4px;"></i>${d.time}</span>
+          <span class="badge">Halal</span>
+        </div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">${d.name}</div>
+        <span class="dish-name-urdu">${d.urdu}</span>
+        <p class="dish-desc">${d.desc}</p>
+        <div class="dish-footer">
+          <div class="dish-price">${d.price}</div>
+          <div class="spice-icons" title="${d.spice} of 3 chili heat">${spices}</div>
+        </div>
+      </div>`;
+        grid.appendChild(card);
+      });
+      setTimeout(() => { document.querySelectorAll('.dish-card').forEach(el => el.classList.add('visible')); }, 100);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          buildMenuGrid(btn.dataset.filter);
+        });
+      });
+    });
+
+    // ── DISH MODAL ──────────────────────────────────────────────────────
+    function openDishModal(d) {
+      document.getElementById('dm-img').src = d.img;
+      document.getElementById('dm-name').textContent = d.name;
+      document.getElementById('dm-urdu').textContent = d.urdu;
+      document.getElementById('dm-desc').textContent = d.desc;
+      document.getElementById('dm-price').textContent = d.price;
+      document.getElementById('dish-modal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDishModal() {
+      document.getElementById('dish-modal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('dish-modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('dish-modal')) closeDishModal();
+    });
+
+    // ── CAROUSEL ──────────────────────────────────────────────────────
+    function buildCarousel() {
+      const track = document.getElementById('carousel-track');
+      const all = [...carouselImages, ...carouselImages]; // duplicate for infinite
+      all.forEach(img => {
+        const item = document.createElement('div');
+        item.className = 'carousel-item';
+        item.innerHTML = `<img src="${img.src}" alt="${img.caption}" loading="lazy"><div class="carousel-caption">${img.caption}</div>`;
+        track.appendChild(item);
+      });
+    }
+
+    // ── GALLERY ──────────────────────────────────────────────────────
+    function buildGallery() {
+      const grid = document.getElementById('masonry-grid');
+      galleryImages.forEach((img, i) => {
+        const item = document.createElement('div');
+        item.className = 'masonry-item reveal';
+        item.style.transitionDelay = (i * 0.08) + 's';
+        item.innerHTML = `<img src="${img.src}" alt="${img.caption}" loading="lazy"><div class="masonry-overlay"><div class="masonry-caption">${img.caption}</div></div>`;
+        item.onclick = () => openLightbox(i);
+        grid.appendChild(item);
+      });
+    }
+
+    // ── LIGHTBOX ──────────────────────────────────────────────────────
+    let lbIndex = 0;
+    function openLightbox(i) {
+      lbIndex = i;
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function renderLightbox() {
+      document.getElementById('lightbox-img').src = galleryImages[lbIndex].src;
+      document.getElementById('lightbox-caption').textContent = galleryImages[lbIndex].caption;
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    function lightboxNav(dir) {
+      lbIndex = (lbIndex + dir + galleryImages.length) % galleryImages.length;
+      renderLightbox();
+    }
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('lightbox').classList.contains('show')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lightboxNav(-1);
+        if (e.key === 'ArrowRight') lightboxNav(1);
+      }
+      if (document.getElementById('dish-modal').classList.contains('show') && e.key === 'Escape') closeDishModal();
+      if (document.getElementById('success-modal').classList.contains('show') && e.key === 'Escape') closeSuccessModal();
+    });
+
+    // ── TESTIMONIALS ──────────────────────────────────────────────────
+    let testimonialIndex = 0;
+    let testimonialTimer;
+    function buildTestimonials() {
+      const wrap = document.getElementById('testimonials-wrap');
+      const dots = document.getElementById('testimonial-dots');
+      testimonials.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = 'testimonial-item' + (i === 0 ? ' active' : '');
+        const stars = Array(t.stars).fill(`<svg viewBox="0 0 24 24" fill="#d4af37" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`).join('');
+        item.innerHTML = `
+      <div class="testimonial-quote-mark">۔۔</div>
+      <p class="testimonial-text">"${t.text}"</p>
+      <div class="testimonial-stars">${stars}</div>
+      <div class="testimonial-author">${t.author}</div>
+      <div class="testimonial-role">${t.role}</div>`;
+        wrap.appendChild(item);
+        const dot = document.createElement('div');
+        dot.className = 'testimonial-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => gotoTestimonial(i);
+        dots.appendChild(dot);
+      });
+      testimonialTimer = setInterval(() => gotoTestimonial((testimonialIndex + 1) % testimonials.length), 6000);
+    }
+    function gotoTestimonial(i) {
+      const items = document.querySelectorAll('.testimonial-item');
+      const dots = document.querySelectorAll('.testimonial-dot');
+      items[testimonialIndex].classList.remove('active');
+      dots[testimonialIndex].classList.remove('active');
+      testimonialIndex = i;
+      items[testimonialIndex].classList.add('active');
+      dots[testimonialIndex].classList.add('active');
+      clearInterval(testimonialTimer);
+      testimonialTimer = setInterval(() => gotoTestimonial((testimonialIndex + 1) % testimonials.length), 6000);
+    }
+
+    // ── RESERVATION ──────────────────────────────────────────────────
+    function initDateLimits() {
+      const dateInput = document.getElementById('res-date');
+      const today = new Date();
+      const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+      const maxDate = new Date(today); maxDate.setDate(today.getDate() + 90);
+      dateInput.min = tomorrow.toISOString().split('T')[0];
+      dateInput.max = maxDate.toISOString().split('T')[0];
+    }
+
+    function initReservationForm() {
+      const textarea = document.getElementById('res-notes');
+      const counter = document.getElementById('char-count');
+      textarea.addEventListener('input', () => counter.textContent = textarea.value.length);
+
+      const guestsSelect = document.getElementById('res-guests');
+      guestsSelect.addEventListener('change', () => {
+        const v = parseInt(guestsSelect.value);
+        document.getElementById('guests-note').style.display = v >= 8 ? 'block' : 'none';
+      });
+
+      document.getElementById('reservation-form').addEventListener('submit', submitReservation);
+    }
+
+    function showError(fieldId, errId, show) {
+      const field = document.getElementById(fieldId);
+      const err = document.getElementById(errId);
+      if (show) {
+        field.classList.add('error');
+        err.classList.add('visible');
+      } else {
+        field.classList.remove('error');
+        err.classList.remove('visible');
+      }
+      return !show;
+    }
+
+    function validateForm() {
+      let valid = true;
+      const name = document.getElementById('res-name').value.trim();
+      valid = showError('res-name', 'err-name', !(name.length >= 3 && name.length <= 50 && /^[a-zA-Z\s]+$/.test(name))) && valid;
+      const phone = document.getElementById('res-phone').value.trim();
+      valid = showError('res-phone', 'err-phone', !/^(\+92|0)?[ -]?3[0-9]{2}[ -]?[0-9]{7}$/.test(phone.replace(/\s/g, ''))) && valid;
+      const email = document.getElementById('res-email').value.trim();
+      valid = showError('res-email', 'err-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && valid;
+      const guests = document.getElementById('res-guests').value;
+      valid = showError('res-guests', 'err-guests', !guests) && valid;
+      const date = document.getElementById('res-date').value;
+      valid = showError('res-date', 'err-date', !date) && valid;
+      const time = document.getElementById('res-time').value;
+      valid = showError('res-time', 'err-time', !time) && valid;
+      return valid;
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      if (!validateForm()) return;
+      const btn = document.getElementById('submit-btn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+      btn.querySelector('.btn-text').style.display = 'none';
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        btn.querySelector('.btn-text').style.display = 'flex';
+        showSuccessModal();
+      }, 1800);
+    }
+
+    function showSuccessModal() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const id = 'SC-' + Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      document.getElementById('res-id').textContent = id;
+      document.getElementById('success-modal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.remove('show');
+      document.body.style.overflow = '';
+      document.getElementById('reservation-form').reset();
+      document.getElementById('char-count').textContent = '0';
+      document.querySelectorAll('.seating-option').forEach(o => o.classList.remove('selected'));
+    }
+
+    function selectSeating(el, value) {
+      document.querySelectorAll('.seating-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+    }
+
+    function openReservation() {
+      document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── NEWSLETTER ──────────────────────────────────────────────────
+    function subscribeNewsletter() {
+      const input = document.getElementById('nl-email');
+      const email = input.value.trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.value = '';
+        input.placeholder = 'Welcome to the Dastarkhwan! You\'re subscribed.';
+        setTimeout(() => { input.placeholder = 'Your email address'; }, 4000);
+      } else {
+        input.style.borderColor = '#ef4444';
+        setTimeout(() => { input.style.borderColor = ''; }, 1500);
+      }
+    }
+
+    // ── VIDEO CONTROL ──────────────────────────────────────────────────
+    let videoPlaying = true;
+    function toggleVideo() {
+      const video = document.getElementById('hero-video');
+      const icon = document.getElementById('video-icon');
+      if (videoPlaying) {
+        video.pause(); icon.className = 'fa-solid fa-play'; videoPlaying = false;
+      } else {
+        video.play(); icon.className = 'fa-solid fa-pause'; videoPlaying = true;
+      }
+    }
+
+    // ── PARTICLES ──────────────────────────────────────────────────────
+    function initParticles() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const count = window.innerWidth > 768 ? 18 : 8;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        const shapes = ['●', '✦', '◆', '▲'];
+        p.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        p.style.cssText = `
+      font-size:${size}px;color:rgba(212,175,55,${Math.random() * 0.3 + 0.1});
+      left:${Math.random() * 100}vw;
+      animation-duration:${Math.random() * 20 + 15}s;
+      animation-delay:${Math.random() * 15}s;
+    `;
+        document.body.appendChild(p);
+      }
+    }
+
+    // ── SCROLL REVEAL ──────────────────────────────────────────────────
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      // Re-run for dynamically added elements
+      setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+      }, 500);
+    }
+  </script>
 </body>
+
 </html>
